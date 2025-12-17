@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Interactive Resume Builder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- PDF library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1>Interactive Resume Builder</h1>
+      <p>Live preview • Upload photo & signature • Multiple templates • Download as PDF / Word</p>
+    </header>
+
+    <main class="app-main">
+      <!-- ========== LEFT: FORM ========== -->
+      <section class="form-section">
+        <h2>Enter Your Details</h2>
+
+        <!-- Photo upload -->
+        <div class="field-group">
+          <label>Profile Photo</label>
+          <label class="image-upload">
+            <input type="file" id="photoInput" accept="image/*" />
+            <img id="photoPreviewForm" class="image-preview" alt="Preview" />
+            <span class="upload-text">Click to upload image</span>
+          </label>
+        </div>
+
+        <!-- Basic info -->
+        <div class="field-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" placeholder="Your Name" />
+        </div>
+
+        <div class="field-group">
+          <label for="jobTitle">Job Title</label>
+          <input type="text" id="jobTitle" placeholder="Web Developer" />
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="you@example.com" />
+          </div>
+          <div class="field-group">
+            <label for="phone">Phone</label>
+            <input type="text" id="phone" placeholder="+8801XXXXXXXXX" />
+          </div>
+        </div>
+
+        <!-- Personal Information -->
+        <h3 class="sub-heading">Personal Information</h3>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label for="fatherName">Father's Name</label>
+            <input type="text" id="fatherName" placeholder="Father's Name" />
+          </div>
+          <div class="field-group">
+            <label for="motherName">Mother's Name</label>
+            <input type="text" id="motherName" placeholder="Mother's Name" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label for="dob">Date of Birth</label>
+            <input type="text" id="dob" placeholder="18th of November 2002" />
+          </div>
+          <div class="field-group">
+            <label for="maritalStatus">Marital Status</label>
+            <input type="text" id="maritalStatus" placeholder="Single" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label for="nationality">Nationality</label>
+            <input type="text" id="nationality" placeholder="Bangladeshi by Birth" />
+          </div>
+          <div class="field-group">
+            <label for="religion">Religion</label>
+            <input type="text" id="religion" placeholder="Islam" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label for="sex">Sex</label>
+            <input type="text" id="sex" placeholder="Male" />
+          </div>
+          <div class="field-group">
+            <label for="height">Height</label>
+            <input type="text" id="height" placeholder="5ft 7&quot;" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="presentAddress">Present Address</label>
+          <textarea id="presentAddress" rows="2" placeholder="Your present address"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label for="permanentAddress">Permanent Address</label>
+          <textarea id="permanentAddress" rows="2" placeholder="Your permanent address"></textarea>
+        </div>
+
+        <h3 class="sub-heading">Contact / Online</h3>
+
+        <div class="field-group">
+          <label for="address">Short Address (for top contact line)</label>
+          <input type="text" id="address" placeholder="Dhaka, Bangladesh" />
+        </div>
+
+        <div class="field-group">
+          <label for="website">Website / LinkedIn</label>
+          <input type="text" id="website" placeholder="https://your-portfolio.com" />
+        </div>
+
+        <!-- Summary -->
+        <h3 class="sub-heading">Profile Summary</h3>
+        <div class="field-group">
+          <label for="summary">Profile Summary</label>
+          <textarea id="summary" rows="3" placeholder="Short summary about you..."></textarea>
+        </div>
+
+        <!-- Academic Qualification -->
+        <h3 class="sub-heading">Academic Qualification</h3>
+        <div class="field-group">
+          <label for="education">Academic Qualification (one per line)</label>
+          <textarea id="education" rows="3" placeholder="BSc in CSE - Your University (2021 - 2025)"></textarea>
+        </div>
+
+        <!-- Experience -->
+        <h3 class="sub-heading">Experience</h3>
+        <div class="field-group">
+          <label for="experience">Experience (one per line)</label>
+          <textarea id="experience" rows="3" placeholder="Intern - Company Name (2023) - Worked on frontend UI."></textarea>
+        </div>
+
+        <!-- Skills -->
+        <h3 class="sub-heading">Skills</h3>
+        <div class="field-group">
+          <label for="skills">Skills (comma separated)</label>
+          <textarea id="skills" rows="2" placeholder="HTML, CSS, JavaScript"></textarea>
+        </div>
+
+        <!-- Projects -->
+        <h3 class="sub-heading">Projects</h3>
+        <div class="field-group">
+          <label for="projects">Projects (one per line)</label>
+          <textarea id="projects" rows="3" placeholder="Interactive Resume Builder - HTML, CSS, JavaScript"></textarea>
+        </div>
+
+        <!-- References -->
+        <h3 class="sub-heading">References / Recommendation</h3>
+        <div class="field-group">
+          <label for="references">References (one per line)</label>
+          <textarea id="references" rows="3" placeholder="Name - Designation, Company, Contact"></textarea>
+        </div>
+
+        <!-- Declaration -->
+        <h3 class="sub-heading">Declaration</h3>
+        <div class="field-group">
+          <label for="declaration">Declaration</label>
+          <textarea id="declaration" rows="3" placeholder="I hereby declare that all the information given above is true to the best of my knowledge."></textarea>
+        </div>
+
+        <!-- Date & Signature -->
+        <h3 class="sub-heading">Date & Signature</h3>
+        <div class="grid-2">
+          <div class="field-group">
+            <label for="declDate">Date</label>
+            <input type="text" id="declDate" placeholder="Date" />
+          </div>
+          <div class="field-group">
+            <label>Signature Image</label>
+            <label class="image-upload small-upload">
+              <input type="file" id="signInput" accept="image/*" />
+              <img id="signPreviewForm" class="sign-preview" alt="Signature preview" />
+              <span class="upload-text">Upload signature image</span>
+            </label>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="signatureName">Signature Name (optional)</label>
+          <input type="text" id="signatureName" placeholder="Your Name" />
+        </div>
+
+        <!-- Buttons under form -->
+        <div class="button-row">
+          <button type="button" id="sampleBtn" class="success">Fill Sample Data</button>
+          <button type="button" id="resetBtn" class="secondary">Reset All</button>
+        </div>
+        <div class="button-row">
+          <button type="button" id="downloadPdfBtn" class="primary">Download PDF</button>
+          <button type="button" id="downloadWordBtn" class="secondary">Download Word</button>
+        </div>
+      </section>
+
+      <!-- ========== RIGHT: PREVIEW ========== -->
+      <section class="preview-section">
+        <div class="preview-header">
+          <div class="preview-header-left">
+            <h2>Live Preview</h2>
+            <div class="template-buttons">
+              <button class="template-btn active" data-template="template-1">Classic</button>
+              <button class="template-btn" data-template="template-2">Modern</button>
+              <button class="template-btn" data-template="template-3">Minimal</button>
+            </div>
+          </div>
+
+          <div class="preview-actions">
+            <button type="button" id="sampleBtnPreview" class="secondary small">Sample</button>
+            <button type="button" id="resetBtnPreview" class="secondary small">Reset</button>
+            <button type="button" id="downloadPdfBtnPreview" class="primary small">PDF</button>
+            <button type="button" id="downloadWordBtnPreview" class="secondary small">Word</button>
+          </div>
+        </div>
+
+        <div id="resumeContainer" class="template-1">
+          <div class="resume" id="resume">
+            <header class="resume-header">
+              <div class="resume-photo-wrapper">
+                <img id="photoPreviewResume" class="resume-photo" alt="Profile Photo" />
+              </div>
+              <div>
+                <h1 id="previewName">Your Name</h1>
+                <p id="previewTitle">Your Job Title</p>
+                <div class="resume-contact">
+                  <span id="previewEmail">you@example.com</span>
+                  <span id="previewPhone">+8801XXXXXXXXX</span>
+                  <span id="previewAddress">Your Address</span>
+                  <span id="previewWebsite">your-website.com</span>
+                </div>
+              </div>
+            </header>
+
+            <section class="resume-section" id="sectionPersonal">
+              <h2>Personal Information</h2>
+              <div id="previewPersonal" class="personal-grid"></div>
+            </section>
+
+            <section class="resume-section" id="sectionSummary">
+              <h2>Profile</h2>
+              <p id="previewSummary">
+                Write a short, professional summary about yourself here.
+              </p>
+            </section>
+
+            <section class="resume-section" id="sectionEducation">
+              <h2>Academic Qualification</h2>
+              <ul id="previewEducation"></ul>
+            </section>
+
+            <section class="resume-section" id="sectionExperience">
+              <h2>Experience</h2>
+              <ul id="previewExperience"></ul>
+            </section>
+
+            <section class="resume-section" id="sectionSkills">
+              <h2>Skills</h2>
+              <div id="previewSkills" class="skills-list"></div>
+            </section>
+
+            <section class="resume-section" id="sectionProjects">
+              <h2>Projects</h2>
+              <ul id="previewProjects"></ul>
+            </section>
+
+            <section class="resume-section" id="sectionReferences">
+              <h2>References</h2>
+              <ul id="previewReferences"></ul>
+            </section>
+
+            <section class="resume-section" id="sectionDeclaration">
+              <h2>Declaration</h2>
+              <p id="previewDeclaration"></p>
+            </section>
+
+            <div class="resume-footer" id="sectionFooter">
+              <div class="footer-left">
+                <span id="previewDate"></span>
+              </div>
+              <div class="footer-right">
+                <div id="signatureBlock">
+                  <img id="signaturePreview" class="signature-img" alt="Signature" />
+                  <div id="previewSignatureName" class="signature-name"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
